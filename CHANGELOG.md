@@ -2,6 +2,16 @@
 
 What changed in this repository, newest first. Each skill also keeps its own notes in `docs/<skill-name>.md`.
 
+## 19 Dec 2026
+
+**Added**
+
+- **Swarm 1.0.0.** New skill. Gates whether work actually earns a parallel agent swarm (4-part Earn-the-Right Gate), keeps builders in the lead's own model family inside safe wave caps (max 5 concurrent, workflow briefs not job-title personas), enforces real proof per worker, sweeps batches of outputs across three AI labs on real-user Win, Shipping Risk and Complexity, stops on diminishing returns or 85% quota, and waits for the user's Yes before merge, deploy, publish, send or spend. Tested with one safe read-only swarm trial across the 13 existing skills in this repo (9 findings separated into 4 unanimous Low-Risk wins, 4 narrowed holds and 1 drop) plus a blind two-lab trigger check (30/30 on Gemini Flash and 30/30 on Claude Sonnet 5.5). See the [guide](docs/swarm.md) and the [evaluation](evaluations/swarm.md).
+
+**Changed**
+
+- **Skill count to 14** in `README.md`, `AGENTS.md`, `llms.txt`, `EVALUATION.md`, `.github/ISSUE_TEMPLATE/share-a-result.yml` and the README proof diagrams.
+
 ## 26 Nov 2026
 
 **Changed**

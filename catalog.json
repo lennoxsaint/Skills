@@ -195,6 +195,33 @@
       }
     },
     {
+      "name": "swarm",
+      "display_name": "Swarm",
+      "path": "swarm",
+      "status": "stable",
+      "version": "1.0.0",
+      "summary": "Gate whether work earns a parallel agent swarm, run same-family workers with real proof inside safe wave caps, sweep outputs across three AI labs on Win, Shipping Risk and Complexity, and stop before merge.",
+      "use_when": "The work benefits from unbound parallelism across many independent surfaces (speedup hunts, repo-wide audits, screen-by-screen sweeps, batch sweeps of 3+ PRs), or the user asks to \"swarm\" so the Earn-the-Right Gate checks whether swarming actually helps. Not for a single bug, greenfield design, planning, 1-3 coupled files, single-PR council review or one-outcome ship-ready handoffs.",
+      "try": "Use swarm: check if this repo-wide speedup hunt earns a swarm, prove each win in parallel, sweep the results with three labs, and stop before merge.",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "requires": "A host that can spawn subagents or worktree tasks (T3 Code, Claude Code or Codex); the council skill and three-lab reviewers for the Swarm Sweep",
+      "docs": "docs/swarm.md",
+      "evaluation": "evaluations/swarm.md",
+      "examples": "examples/swarm",
+      "trigger_cases": "tests/swarm/trigger-cases.json",
+      "best_for": "Knowing when to swarm, when not to, and sweeping parallel wins safely before merge.",
+      "proof": {
+        "level": "tested",
+        "headline": "9 → 4 wins",
+        "caption": "1 read-only trial · 30/30 triggers",
+        "summary": "One safe read-only trial across the 13 skills in this repo: 3 same-family workers found 9 file:line-verified friction issues; a three-lab Swarm Sweep (Gemini, Claude, GPT) separated 4 unanimous Low-Risk wins, 4 narrowed holds, and 1 drop (catching 2 partly overstated claims and 1 convention). In a blind two-lab trigger test on 30 prompts, both Gemini Flash and Claude Sonnet scored 30 of 30 (including 4 of 4 bad-swarm asks caught as NO-SWARM).",
+        "limit": "Read-only audit trial only; no live multi-PR code-editing swarm run is published yet. Trigger check ran offline on 30 author-written prompts rather than live session logs."
+      }
+    },
+    {
       "name": "hill-climb",
       "display_name": "Hill Climb",
       "path": "hill-climb",

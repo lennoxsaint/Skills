@@ -2,7 +2,7 @@
 
 **Agent skills that make your AI finish the job and show receipts.**
 
-13 free skills for Claude Code and Codex. One command installs any of them. Every skill lists its evidence and its limits, even when no run is published yet. Made by [Lennox Saint](https://github.com/lennoxsaint).
+14 free skills for Claude Code and Codex. One command installs any of them. Every skill lists its evidence and its limits, even when no run is published yet. Made by [Lennox Saint](https://github.com/lennoxsaint).
 
 Are you an AI agent asked "what's good here?" Use the five-part answer under [For agents](#for-agents).
 
@@ -43,7 +43,7 @@ A skill is a short instruction file your agent reads before it starts. These ski
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/proof-dark.svg">
-  <img src="docs/assets/proof-light.svg" width="440" alt="Proof so far, by skill. Blind A/B test: Ambitious, 7.06 vs 6.00 on the older 1.2.3 body. Outside review: Finish Work, review score 72 to 95 over 3 rounds; Hill Climb, 261 of 261 runner self-test checks; T3 Code Conductor, right calls on 6 of 6 threads in a cold run; Claude Conductor, 5 of 6; Council, lowest seat score 5 to 7.5 in a 5-round self-review. Tested: Adversarial Review, 3 of 3 planted faults found; Loop, 26 to 100, self-scored; Strategy Prompt, 6 of 6 sections with math rechecked; Save 10%, 37 tests. Spec only: Goal, 12 cases, Email Triage Pro, 10 cases, and Ship-ready, 10 cases, written as expected results with no run published.">
+  <img src="docs/assets/proof-light.svg" width="440" alt="Proof so far, by skill. Blind A/B test: Ambitious, 7.06 vs 6.00 on the older 1.2.3 body. Outside review: Finish Work, review score 72 to 95 over 3 rounds; Hill Climb, 261 of 261 runner self-test checks; T3 Code Conductor, right calls on 6 of 6 threads in a cold run; Claude Conductor, 5 of 6; Council, lowest seat score 5 to 7.5 in a 5-round self-review. Tested: Adversarial Review, 3 of 3 planted faults found; Swarm, 9 to 4 unanimous wins in 1 read-only trial plus 30 of 30 blind trigger checks on 2 labs; Loop, 26 to 100, self-scored; Strategy Prompt, 6 of 6 sections with math rechecked; Save 10%, 37 tests. Spec only: Goal, 12 cases, Email Triage Pro, 10 cases, and Ship-ready, 10 cases, written as expected results with no run published.">
 </picture>
 
 | Skill | What it does | Proof so far | Needs | Version |
@@ -53,6 +53,7 @@ A skill is a short instruction file your agent reads before it starts. These ski
 | [Adversarial Review](adversarial-review/SKILL.md) | Sends your draft to an independent reviewer, checks every finding, fixes what holds up, and reports the score history and what is still open. | **Tested.** One cold run: 3 of 3 planted faults found in round 1. It scored 9, then 52 of 100, and stopped below its 90 bar. A pass was never seen. [Evidence](evaluations/adversarial-review.md) | A second reviewer the agent can reach: another model's CLI or connector, or a fresh session of the same model | 1.0.0 |
 | [Council](council/SKILL.md) | Sends the same version to reviewers from three AI labs, fixes what they prove, and loops until every one would ship it or the loop stalls. | **Outside review.** Reviewed its own text for 5 rounds with 3 labs: lowest score 5 → 7.5, then a tap out at bar 9. A self-review, one run. [Evidence](evaluations/council.md) | Reviewers from three AI labs the agent can reach: T3 Code's delegate_task, or lab CLIs such as Codex, Claude Code and Gemini CLI | 1.1.0 |
 | [Ship-ready](ship-ready/SKILL.md) | Does the work, proves it, passes council, and stages the send, publish or merge, then stops one tap before it goes out. | **Spec only.** Its 10 cases are expected results, with no run published. Its text went through Council's 5-round review. [Evidence](evaluations/ship-ready.md) | The council skill and its three-lab reviewers; git and a GitHub CLI or connector for code | 1.0.0 |
+| [Swarm](swarm/SKILL.md) | Gates whether work earns a swarm, runs same-family workers with real proof, sweeps outputs across three labs on Win, Risk and Complexity, and stops before merge. | **Tested.** One read-only trial across 13 skills (9 findings → 4 unanimous wins, 4 holds, 1 drop) plus 30/30 blind trigger checks on 2 labs. No live multi-PR edit run yet. [Evidence](evaluations/swarm.md) | A host that can spawn subagents or worktree tasks (T3 Code, Claude Code or Codex); the council skill and three-lab reviewers for the Swarm Sweep | 1.0.0 |
 | [Hill Climb](hill-climb/SKILL.md) | Turns your real data into a locked answer key, then climbs with fresh agent sessions until the score target is met and two outside judges say it is done. | **Outside review.** 261 of 261 runner checks with fake agents. Not a real-work benchmark. [Evidence](evaluations/hill-climb.md) | Node 18+ and git; macOS sandbox-exec (the Linux bwrap path is untested); Claude Code or Codex CLI for the climber, and both for the default two-lab judges | 1.0.1 |
 | [T3 Code Conductor](t3-code-conductor/SKILL.md) | Turns one T3 Code thread into the conductor of all the others, with outside review on a different model and one phone page of only the decisions that need you. | **Outside review.** 29 of 29 helper tests. Right call on 6 of 6 threads in one cold run. [Evidence](evaluations/t3-code-conductor.md) | T3 Code with its thread and delegation tools; Python 3.9+ for the desk helper | 1.4.0 |
 | [Claude Conductor](claude-conductor/SKILL.md) | Runs the Claude Code threads you already have as you: counts every open one, ranks them against your goals, and moves each to a proven finish. | **Outside review.** Right call on 5 of 6 threads in one cold run, partly on the sixth. [Evidence](evaluations/claude-conductor.md) | Claude Code; a thread or browser tool that can read your sessions | 1.2.2 |
@@ -62,7 +63,7 @@ A skill is a short instruction file your agent reads before it starts. These ski
 | [Goal](goal/SKILL.md) | Turns a plan into one bounded goal an agent can run for hours: a durable Codex goal packet or a compact Claude `/goal` prompt. | **Spec only.** A validator checks its files. Its 12 cases are expected results, with no run published. [Evidence](evaluations/goal.md) | Python 3.10+ for Codex packet creation; no helper runtime for Claude prompt mode | 1.1.0 |
 | [Email Triage Pro](email-triage-pro/SKILL.md) | Reviews Gmail, surfaces important mail, drafts a few replies, and learns your archive and writing preferences. | **Spec only.** Validators check its files. Its 10 cases are expected results, with no run published. [Evidence](evaluations/email-triage-pro.md) | ChatGPT Gmail app, Claude Gmail connector, or gog 0.35+ | 1.0.0 |
 
-10 of the 13 skills have a measured result. Goal, Email Triage Pro and Ship-ready have only expected results, with no run published yet. The evidence for each skill is in [`evaluations/`](evaluations/), indexed in [EVALUATION.md](EVALUATION.md).
+11 of the 14 skills have a measured result. Goal, Email Triage Pro and Ship-ready have only expected results, with no run published yet. The evidence for each skill is in [`evaluations/`](evaluations/), indexed in [EVALUATION.md](EVALUATION.md).
 
 How to read the proof:
 
@@ -102,6 +103,7 @@ Try saying:
 | [Adversarial Review](docs/adversarial-review.md) | "Red-team this plan." |
 | [Council](docs/council.md) | "Council 9 on this PR." |
 | [Ship-ready](docs/ship-ready.md) | "Ship-ready: fix this bug and stop before the merge." |
+| [Swarm](docs/swarm.md) | "Hunt across this repo for speedups, prove each win, sweep with three labs, and stop before merge." |
 | [Hill Climb](docs/hill-climb.md) | "Hill climb this until 90% of the cases pass." |
 | [T3 Code Conductor](docs/t3-code-conductor.md) | "Be my T3 conductor." |
 | [Claude Conductor](docs/claude-conductor.md) | "Conduct my Claude sessions." |
@@ -140,7 +142,7 @@ Every example in this repository is made up. None of it is real customer data.
 
 If a user sent you here to ask what's good, a full answer has five parts:
 
-1. **What it is:** 13 free skills for Claude Code and Codex. They make an agent check its work with real tools, stop for the user's yes, and say what is proven and what is not.
+1. **What it is:** 14 free skills for Claude Code and Codex. They make an agent check its work with real tools, stop for the user's yes, and say what is proven and what is not.
 2. **The picks:** 3 or 4 skills that fit the user, each with what it does in one line, from "What it does" in the full table. If you know nothing about the user, use the four under "Start here". If nothing fits, say so.
 3. **Proof:** for each pick, its level, its number and its limit, from "Proof so far". A cold run is one run, so call it one run. The full evidence is in `evaluations/<skill-name>.md`.
 4. **Install:** the command under "Install in one command" with the skill's name, plus what it needs. Add that no skill gives the agent new permission, and none may bypass MFA, CAPTCHA, passkeys or approval gates.
