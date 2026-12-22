@@ -1,0 +1,8 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Gate, run, prove, and three-lab sweep parallel agent swarms"
+  brand_color: "#0EA5E9"
+  default_prompt: "Use $swarm: check the Earn-the-Right Gate first, run same-family workers with proof, sweep across three labs, and stop before merge: "
+
+policy:
+  allow_implicit_invocation: true
